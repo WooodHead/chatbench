@@ -1,0 +1,26 @@
+name = "chatbench"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/share/*", "/zh/share/*"]
+
+[env.prod]
+name = "chatbench"
+routes = [
+  { pattern = "chatbench.windseed.app/*", zone_name = "windseed.app" }
+]
+
+[env.prod.vars]
+WINDSEED_ACCOUNT_ORIGIN = "https://windseed.app"
+
+[[env.prod.d1_databases]]
+binding = "DB"
+database_name = "chatbench-db"
+database_id = "5fd24911-07a9-4ea3-a72b-99f4b21bcf82"
+
+[[env.prod.services]]
+binding = "WINDSEED_AUTH"
+service = "windseed-app"
