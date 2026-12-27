@@ -141,7 +141,7 @@ export default {
 </table>
 
 <h2>4. 五个最容易把下单参数截断的编码坑</h2>
-<p>千万别手动拼接字符串而漏掉编码函数——只要文案里出现一个裸写的 <code>&amp;</code> 或 <code>#</code>，后面的数量和备注就会直接消失。对照 <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener">OWASP 编码安全常识</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">RFC 4180 表格规范</a>：</p>
+<p>千万别手动拼接文本内容而漏掉编码函数——只要文案里出现一个裸写的 <code>&amp;</code> 或 <code>#</code>，后面的数量和备注就会直接消失。对照 <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener">OWASP 编码安全常识</a> 与 <a href="https://datatracker.ietf.org/doc/html/rfc4180" target="_blank" rel="noopener">RFC 4180 表格规范</a>：</p>
 <table>
 <thead><tr><th>危险符号 / 写法</th><th>出错后果</th><th>正确处理方式</th></tr></thead>
 <tbody>
